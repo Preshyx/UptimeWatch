@@ -1,0 +1,338 @@
+[
+    {
+        "time": "2026-12-21T20:12:24.234995+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 1141.83,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:12:24.234995+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 5915.26,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:12:24.234995+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 795.47,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:12:24.234995+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 673.17,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:12:24.234995+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 647.41,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:12:24.234995+00:00",
+        "website": "https://this-website-does-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": "ERROR",
+        "response_time_ms": 82.79,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "time": "2026-12-21T20:17:43.545511+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 9487.44,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:17:43.545511+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 8086.33,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:17:43.545511+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 960.41,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:17:43.545511+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 940.45,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:17:43.545511+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 5390.36,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T20:17:43.545511+00:00",
+        "website": "https://this-website-does-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": "ERROR",
+        "response_time_ms": 18.27,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "time": "2026-12-21T21:06:10.932187+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 743.95,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:06:10.932187+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 1965.05,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:06:10.932187+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 610.9,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:06:10.932187+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 989.18,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:06:10.932187+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 661.69,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:06:10.932187+00:00",
+        "website": "https://this-website-does-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": "ERROR",
+        "response_time_ms": 103.04,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "time": "2026-12-21T21:12:33.296309+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 1571.17,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:12:33.296309+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 2423.8,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:12:33.296309+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 778.08,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:12:33.296309+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 770.51,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:12:33.296309+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 690.15,
+        "error": null
+    },
+    {
+        "time": "2026-12-21T21:12:33.296309+00:00",
+        "website": "https://this-website-does-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": "ERROR",
+        "response_time_ms": 158.31,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "time": "2026-12-22T00:47:28.590126+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 24837.5,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:47:28.590126+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 1546.76,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:47:28.590126+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 665.66,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:47:28.590126+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 472.35,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:47:28.590126+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 686.71,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:47:28.590126+00:00",
+        "website": "https://this-website-does-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": "ERROR",
+        "response_time_ms": 421.83,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "time": "2026-12-22T00:50:49.037911+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 7257.11,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:50:49.037911+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 1614.33,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:50:49.037911+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 621.91,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:50:49.037911+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 480.01,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:50:49.037911+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 741.6,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T00:50:49.037911+00:00",
+        "website": "https://this-website-does-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": "ERROR",
+        "response_time_ms": 43.87,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "time": "2026-12-22T01:00:34.806307+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 1646.05,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T01:00:34.806307+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 3212.23,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T01:00:34.806307+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 1101.2,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T01:00:34.806307+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 1031.58,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T01:00:34.806307+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 2488.43,
+        "error": null
+    },
+    {
+        "time": "2026-12-22T01:00:34.806307+00:00",
+        "website": "https://this-website-does-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": "ERROR",
+        "response_time_ms": 159.82,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
+    }
+]

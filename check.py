@@ -3,19 +3,24 @@ import requests
 import time
 import argparse
 import json
+import os
+from pathlib import Path
+from datetime import datetime, timezone
+
+
+TIMEOUT = float(os.getenv("TIMEOUT", "5"))
+SITES_FILE = Path(os.getenv("SITES_FILE", "sites.txt"))
+RESULTS_FILE = Path(os.getenv("RESULTS_FILE", "results/history.json"))
 
 
 def check_website(url):
     start_time = time.perf_counter()
 
     try:
-        response = requests.get(url, timeout=5)
+        response = requests.get(url, timeout=TIMEOUT)
         response_time = (time.perf_counter() - start_time) * 1000
 
-        if response.status_code >= 400:
-            status = "DOWN"
-        else:
-            status = "UP"
+        status = "DOWN" if response.status_code >= 400 else "UP"
 
         return {
             "website": url,
@@ -37,6 +42,35 @@ def check_website(url):
         }
 
 
+def save_history(results):
+    RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    history = []
+
+    if RESULTS_FILE.exists():
+        try:
+            with open(RESULTS_FILE, "r") as file:
+                history = json.load(file)
+
+            if not isinstance(history, list):
+                history = []
+
+        except (json.JSONDecodeError, OSError):
+            print("Warning: History file is missing or corrupted. Starting fresh.")
+
+    timestamp = datetime.now(timezone.utc).isoformat()
+
+    for result in results:
+        entry = {
+            "time": timestamp,
+            **result
+        }
+        history.append(entry)
+
+    with open(RESULTS_FILE, "w") as file:
+        json.dump(history, file, indent=4)
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Check the uptime of multiple websites."
@@ -51,7 +85,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        with open("sites.txt", "r") as file:
+        with open(SITES_FILE, "r") as file:
             websites = [
                 line.strip()
                 for line in file
@@ -59,13 +93,15 @@ def main():
             ]
 
     except FileNotFoundError:
-        print("Error: sites.txt was not found.")
+        print(f"Error: {SITES_FILE} was not found.")
         return 1
 
     results = []
 
     for url in websites:
         results.append(check_website(url))
+
+    save_history(results)
 
     any_down = any(
         result["status"] == "DOWN"
@@ -98,6 +134,8 @@ def main():
             print("Some websites are DOWN.")
         else:
             print("All websites are UP.")
+
+        print(f"History saved to: {RESULTS_FILE}")
 
     return 1 if any_down else 0
 

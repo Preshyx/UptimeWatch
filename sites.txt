@@ -1,4 +1,6 @@
 https://www.google.com
 https://www.github.com
 https://www.python.org
-https://www.openai.com
+https://www.microsoft.com
+https://www.wikipedia.org
+https://this-website-does-not-exist.invalid
