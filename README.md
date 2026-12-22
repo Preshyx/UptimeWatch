@@ -180,8 +180,6 @@ The status page is available at:
 
 ## Results History
 
-Each website check records:
-
 - Timestamp
 - Website URL
 - UP or DOWN status
