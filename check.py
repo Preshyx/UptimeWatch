@@ -152,7 +152,46 @@ def send_discord_alert(down_results, webhook_url):
         pass
 
 
-def main():
+def send_discord_recovery_alert(up_results, webhook_url):
+    if not webhook_url:
+        return
+
+    if not up_results:
+        return
+
+    lines = []
+
+    for result in up_results:
+        lines.append(
+            f"• {result['website']} — {result['status']} "
+            f"(HTTP {result['status_code']})"
+        )
+
+    description = "\n".join(lines)
+
+    payload = {
+        "embeds": [{
+            "title": "UptimeWatch Recovery Alert",
+            "description": description,
+            "color": 3066993,
+            "timestamp": datetime.now(UTC).isoformat(),
+            "footer": {
+                "text": "UptimeWatch",
+            },
+        }],
+    }
+
+    try:
+        requests.post(
+            webhook_url,
+            json=payload,
+            timeout=10,
+        )
+    except requests.exceptions.RequestException:
+        pass
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Check the uptime of multiple websites."
     )
@@ -163,7 +202,7 @@ def main():
         help="Display results in JSON format.",
     )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     try:
         websites = load_sites()
@@ -173,13 +212,6 @@ def main():
         return 2
 
     results = [check_site(url) for url in websites]
-
-    try:
-        save_history(results)
-
-    except OSError as error:
-        print(f"Error: Could not save monitoring history: {error}")
-        return 2
 
     any_down = any(
         result["status"] == "DOWN"
@@ -193,8 +225,25 @@ def main():
         and get_previous_status(RESULTS_FILE, result["website"]) != "DOWN"
     ]
 
+    newly_up = [
+        result
+        for result in results
+        if result["status"] == "UP"
+        and get_previous_status(RESULTS_FILE, result["website"]) == "DOWN"
+    ]
+
     if newly_down:
         send_discord_alert(newly_down, DISCORD_WEBHOOK_URL)
+
+    if newly_up:
+        send_discord_recovery_alert(newly_up, DISCORD_WEBHOOK_URL)
+
+    try:
+        save_history(results)
+
+    except OSError as error:
+        print(f"Error: Could not save monitoring history: {error}")
+        return 2
 
     if args.json:
         print(json.dumps(results, indent=4))

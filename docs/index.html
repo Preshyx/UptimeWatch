@@ -76,6 +76,12 @@
             color: #666;
             font-size: 0.9rem;
         }
+        .uptime-note {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
@@ -94,6 +100,10 @@
             <h2 class="stat-down">2</h2>
             <p>Websites DOWN</p>
         </div>
+        <div class="stat-card">
+            <h2>64.81%</h2>
+            <p>Overall 24h Uptime</p>
+        </div>
     </div>
 
     <table>
@@ -103,6 +113,7 @@
                 <th>Status</th>
                 <th>Status Code</th>
                 <th>Response Time</th>
+                <th>24h Uptime</th>
                 <th>Last Checked</th>
                 <th>Error</th>
             </tr>
@@ -114,6 +125,7 @@
             <td class="status-down">DOWN</td>
             <td>ERROR</td>
             <td>29.96 ms</td>
+            <td>0.0% (24h sample)</td>
             <td>2026-12-22T05:57:46.822055+00:00</td>
             <td><br><small class="error">HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)"))</small></td>
         </tr>
@@ -123,6 +135,7 @@
             <td class="status-up">UP</td>
             <td>200</td>
             <td>2626.21 ms</td>
+            <td>94.44% (24h sample)</td>
             <td>2026-12-22T05:57:46.822055+00:00</td>
             <td></td>
         </tr>
@@ -132,6 +145,7 @@
             <td class="status-up">UP</td>
             <td>200</td>
             <td>1143.49 ms</td>
+            <td>94.44% (24h sample)</td>
             <td>2026-12-22T05:57:46.822055+00:00</td>
             <td></td>
         </tr>
@@ -141,6 +155,7 @@
             <td class="status-up">UP</td>
             <td>200</td>
             <td>505.63 ms</td>
+            <td>100.0% (24h sample)</td>
             <td>2026-12-22T05:57:46.822055+00:00</td>
             <td></td>
         </tr>
@@ -150,6 +165,7 @@
             <td class="status-up">UP</td>
             <td>200</td>
             <td>605.26 ms</td>
+            <td>100.0% (24h sample)</td>
             <td>2026-12-22T05:57:46.822055+00:00</td>
             <td></td>
         </tr>
@@ -159,6 +175,7 @@
             <td class="status-down">DOWN</td>
             <td>403</td>
             <td>1311.59 ms</td>
+            <td>0.0% (24h sample)</td>
             <td>2026-12-22T05:57:46.822055+00:00</td>
             <td></td>
         </tr>
@@ -167,7 +184,11 @@
     </table>
 
     <div class="last-updated">
-        Last updated: 2026-12-22 16:02:48 UTC
+        Last updated: 2026-12-22 16:38:50 UTC
+    </div>
+
+    <div class="uptime-note">
+        24h uptime is a sample-based estimate derived from available monitoring records within the last 24 hours.
     </div>
 </body>
 </html>

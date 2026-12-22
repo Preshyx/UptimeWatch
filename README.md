@@ -163,6 +163,28 @@ UptimeWatch can send Discord alerts when a website transitions from UP to DOWN.
 
 Alerts are sent only on status transitions (UP → DOWN), not on every check, to avoid spam.
 
+## Discord Downtime Alerts
+
+UptimeWatch can send Discord alerts when a website transitions between UP and DOWN.
+
+### Setup
+
+1. Create a Discord webhook in your Discord server:
+   - Go to Server Settings → Integrations → Webhooks
+   - Click "New Webhook", give it a name, and copy the webhook URL
+2. Add the webhook URL as a GitHub repository secret named `DISCORD_WEBHOOK_URL`:
+   - Go to Settings → Secrets and variables → Actions
+   - Click "New repository secret"
+   - Name: `DISCORD_WEBHOOK_URL`
+   - Value: your Discord webhook URL
+
+### Alert behavior
+
+- **Downtime alert** (red embed): sent when a website transitions from UP → DOWN.
+- **Recovery alert** (green embed): sent when a website transitions from DOWN → UP.
+- Alerts fire only on status transitions, not on every check, to avoid spam.
+- Repeated DOWN checks while a site is already DOWN do not send duplicate alerts.
+
 ## Public Status Page
 
 A public status page is generated from the monitoring history and deployed via GitHub Pages.
@@ -175,8 +197,10 @@ The status page is available at:
 ### How It Works
 
 - After each monitoring run, `generate_status_page.py` reads `results/history.json`
-- It generates `docs/index.html` with the latest status of each monitored website
-- The page is committed to the repository and served via GitHub Pages from the `/docs` folder
+- It generates both `docs/index.html` and `site/index.html` with the latest status of each monitored website
+- The pages are committed to the repository; GitHub Pages serves from the `/docs` folder
+- Each website row shows its 24-hour uptime percentage (sample-based estimate from available records)
+- An overall 24-hour uptime card is displayed in the summary
 
 ## Results History
 
