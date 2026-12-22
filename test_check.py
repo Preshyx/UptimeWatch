@@ -1,7 +1,7 @@
-
 import json
-import pytest
-from unittest.mock import patch, Mock
+from unittest.mock import Mock, patch
+
+import requests
 
 from check import check_site, load_sites, save_history
 
@@ -18,15 +18,16 @@ def test_check_site_up():
     assert result["error"] is None
 
 
-def test_check_site_down():
-    response = Mock()
-    response.status_code = 503
-
-    with patch("check.requests.get", return_value=response):
-        result = check_site("https://example.com")
+def test_check_site_down_invalid_url():
+    with patch(
+        "check.requests.get",
+        side_effect=requests.exceptions.InvalidURL("Invalid URL"),
+    ):
+        result = check_site("not-a-valid-url")
 
     assert result["status"] == "DOWN"
-    assert result["status_code"] == 503
+    assert result["status_code"] == "ERROR"
+    assert result["error"] is not None
 
 
 def test_load_sites_skips_blank_lines(tmp_path):
@@ -35,7 +36,8 @@ def test_load_sites_skips_blank_lines(tmp_path):
     sites_file.write_text(
         "https://google.com\n\n"
         "https://github.com\n   \n"
-        "https://python.org\n"
+        "https://python.org\n",
+        encoding="utf-8",
     )
 
     result = load_sites(sites_file)
@@ -43,7 +45,7 @@ def test_load_sites_skips_blank_lines(tmp_path):
     assert result == [
         "https://google.com",
         "https://github.com",
-        "https://python.org"
+        "https://python.org",
     ]
 
 
@@ -51,20 +53,21 @@ def test_save_history_appends_results(tmp_path):
     history_file = tmp_path / "history.json"
 
     history_file.write_text(
-        json.dumps([{"website": "https://old.com"}])
+        json.dumps([{"website": "https://old.com"}]),
+        encoding="utf-8",
     )
 
     results = [{
         "website": "https://new.com",
         "status": "DOWN",
-        "status_code": 503,
+        "status_code": "ERROR",
         "response_time_ms": 100,
-        "error": None
+        "error": "Connection error",
     }]
 
     save_history(results, history_file)
 
-    with open(history_file, "r") as file:
+    with open(history_file, "r", encoding="utf-8") as file:
         history = json.load(file)
 
     assert len(history) == 2

@@ -1,9 +1,8 @@
-
 name: UptimeWatch Scheduled Monitor
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/30 * * * *"
 
   workflow_dispatch:
 
@@ -16,10 +15,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -30,13 +29,29 @@ jobs:
 
       - name: Run website checker
         run: |
-          python check.py || echo "Some websites are DOWN. Results have still been saved."
+          if python check.py; then
+            echo "Website monitoring completed successfully."
+          else
+            status=$?
+
+            if [ "$status" -eq 1 ]; then
+              echo "Some websites are DOWN. Results have been saved."
+            else
+              echo "Website checker failed with exit code $status."
+              exit "$status"
+            fi
+          fi
 
       - name: Commit monitoring results
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ ! -f results/history.json ]; then
+            echo "No history file was created."
+            exit 0
+          fi
 
           git add results/history.json
 

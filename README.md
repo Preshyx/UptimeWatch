@@ -6,7 +6,7 @@ A Python-based website monitoring tool that checks whether websites are UP or DO
 
 ## Features
 
-- Monitors multiple websites automatically.
+- Monitors multiple websites.
 - Reports HTTP status codes.
 - Measures response time in milliseconds.
 - Handles connection errors and timeouts.
@@ -16,17 +16,19 @@ A Python-based website monitoring tool that checks whether websites are UP or DO
 - Runs inside a Docker container.
 - Supports persistent storage using Docker volumes.
 - Automated tests using pytest.
-- GitHub Actions CI for testing on every push and pull request.
+- Ruff linting for code quality.
+- GitHub Actions CI on every push and pull request.
 - Scheduled website monitoring every 30 minutes.
 - Automatically commits monitoring results back to GitHub.
 - Supports manual monitoring through GitHub Actions.
 
 ## Requirements
 
-- Python 3
+- Python 3.12
 - Docker
 - Git
 - pytest
+- Ruff
 
 ## Installation
 
@@ -41,7 +43,7 @@ Install dependencies:
 
 ```bash
 pip install -r requirements.txt
-pip install pytest
+pip install pytest ruff
 ```
 
 ## Usage Without Docker
@@ -62,7 +64,13 @@ python check.py --json
 
 ## Automated Testing
 
-Run the tests locally:
+Run Ruff:
+
+```bash
+ruff check .
+```
+
+Run the tests:
 
 ```bash
 pytest -v
@@ -71,7 +79,7 @@ pytest -v
 Tests cover:
 
 - Website UP responses.
-- Website DOWN responses.
+- Invalid URL handling and DOWN responses.
 - Reading website lists while skipping blank lines.
 - Appending new monitoring results to history.
 
@@ -81,18 +89,18 @@ UptimeWatch uses two GitHub Actions workflows.
 
 ### Automated Tests
 
-The `test.yml` workflow automatically runs pytest on every push and pull request to the main branch.
+The `test.yml` workflow automatically runs Ruff and pytest on every push and pull request to the main branch.
 
 ### Scheduled Monitoring
 
 The `monitor.yml` workflow:
 
 - Runs every 30 minutes.
-- Supports manual execution using workflow_dispatch.
+- Supports manual execution using `workflow_dispatch`.
 - Checks all websites listed in `sites.txt`.
 - Saves monitoring results to `results/history.json`.
 - Automatically commits updated results to the repository.
-- Saves results even when websites are DOWN.
+- Preserves results when websites are DOWN.
 
 ## Docker Usage
 
@@ -148,8 +156,9 @@ Previous records are preserved when new checks are performed.
 
 ## Exit Codes
 
-- 0: All websites are UP.
-- 1: At least one website is DOWN.
+- `0`: All websites are UP.
+- `1`: At least one website is DOWN.
+- `2`: Application or file-handling error.
 
 ## Author
 
