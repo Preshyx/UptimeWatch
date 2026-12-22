@@ -21,6 +21,8 @@ A Python-based website monitoring tool that checks whether websites are UP or DO
 - Scheduled website monitoring every 30 minutes.
 - Automatically commits monitoring results back to GitHub.
 - Supports manual monitoring through GitHub Actions.
+- Discord downtime alerts via webhook.
+- Public status page deployed via GitHub Pages.
 
 ## Requirements
 
@@ -99,7 +101,9 @@ The `monitor.yml` workflow:
 - Supports manual execution using `workflow_dispatch`.
 - Checks all websites listed in `sites.txt`.
 - Saves monitoring results to `results/history.json`.
-- Automatically commits updated results to the repository.
+- Sends Discord alerts when websites go DOWN (requires `DISCORD_WEBHOOK_URL` secret).
+- Generates a public status page at `docs/index.html`.
+- Automatically commits updated results and status page to the repository.
 - Preserves results when websites are DOWN.
 
 ## Docker Usage
@@ -140,6 +144,39 @@ Available environment variables:
 | TIMEOUT | 5 | Request timeout in seconds |
 | SITES_FILE | sites.txt | Website list path |
 | RESULTS_FILE | results/history.json | History file path |
+| DISCORD_WEBHOOK_URL | — | Discord webhook URL for downtime alerts |
+
+## Discord Downtime Alerts
+
+UptimeWatch can send Discord alerts when a website transitions from UP to DOWN.
+
+### Setup
+
+1. Create a Discord webhook in your Discord server:
+   - Go to Server Settings → Integrations → Webhooks
+   - Click "New Webhook", give it a name, and copy the webhook URL
+2. Add the webhook URL as a GitHub repository secret named `DISCORD_WEBHOOK_URL`:
+   - Go to Settings → Secrets and variables → Actions
+   - Click "New repository secret"
+   - Name: `DISCORD_WEBHOOK_URL`
+   - Value: your Discord webhook URL
+
+Alerts are sent only on status transitions (UP → DOWN), not on every check, to avoid spam.
+
+## Public Status Page
+
+A public status page is generated from the monitoring history and deployed via GitHub Pages.
+
+### View the Status Page
+
+The status page is available at:
+`https://Preshyx.github.io/UptimeWatch/`
+
+### How It Works
+
+- After each monitoring run, `generate_status_page.py` reads `results/history.json`
+- It generates `docs/index.html` with the latest status of each monitored website
+- The page is committed to the repository and served via GitHub Pages from the `/docs` folder
 
 ## Results History
 

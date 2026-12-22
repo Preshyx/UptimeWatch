@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UptimeWatch Status Page</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f8f9fa;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #333;
+            padding-bottom: 0.5rem;
+        }
+        .summary {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+        .stat-card h2 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .stat-card p {
+            margin: 0.5rem 0 0;
+            color: #666;
+        }
+        .stat-up { color: #28a745; }
+        .stat-down { color: #dc3545; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+        th {
+            background-color: #f1f1f1;
+            font-weight: 600;
+            color: #333;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .status-up {
+            color: #28a745;
+            font-weight: 600;
+        }
+        .status-down {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        .error {
+            color: #dc3545;
+        }
+        .last-updated {
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>UptimeWatch Status Page</h1>
+
+    <div class="summary">
+        <div class="stat-card">
+            <h2>6</h2>
+            <p>Websites Monitored</p>
+        </div>
+        <div class="stat-card">
+            <h2 class="stat-up">4</h2>
+            <p>Websites UP</p>
+        </div>
+        <div class="stat-card">
+            <h2 class="stat-down">2</h2>
+            <p>Websites DOWN</p>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Website</th>
+                <th>Status</th>
+                <th>Status Code</th>
+                <th>Response Time</th>
+                <th>Last Checked</th>
+                <th>Error</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>https://this-website-does-not-exist.invalid</td>
+            <td class="status-down">DOWN</td>
+            <td>ERROR</td>
+            <td>29.96 ms</td>
+            <td>2026-12-22T05:57:46.822055+00:00</td>
+            <td><br><small class="error">HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)"))</small></td>
+        </tr>
+        
+        <tr>
+            <td>https://www.github.com</td>
+            <td class="status-up">UP</td>
+            <td>200</td>
+            <td>2626.21 ms</td>
+            <td>2026-12-22T05:57:46.822055+00:00</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>https://www.google.com</td>
+            <td class="status-up">UP</td>
+            <td>200</td>
+            <td>1143.49 ms</td>
+            <td>2026-12-22T05:57:46.822055+00:00</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>https://www.microsoft.com</td>
+            <td class="status-up">UP</td>
+            <td>200</td>
+            <td>505.63 ms</td>
+            <td>2026-12-22T05:57:46.822055+00:00</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>https://www.python.org</td>
+            <td class="status-up">UP</td>
+            <td>200</td>
+            <td>605.26 ms</td>
+            <td>2026-12-22T05:57:46.822055+00:00</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>https://www.wikipedia.org</td>
+            <td class="status-down">DOWN</td>
+            <td>403</td>
+            <td>1311.59 ms</td>
+            <td>2026-12-22T05:57:46.822055+00:00</td>
+            <td></td>
+        </tr>
+        
+        </tbody>
+    </table>
+
+    <div class="last-updated">
+        Last updated: 2026-12-22 16:02:48 UTC
+    </div>
+</body>
+</html>

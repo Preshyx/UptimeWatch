@@ -10,6 +10,7 @@ import requests
 TIMEOUT = float(os.getenv("TIMEOUT", "5"))
 SITES_FILE = Path(os.getenv("SITES_FILE", "sites.txt"))
 RESULTS_FILE = Path(os.getenv("RESULTS_FILE", "results/history.json"))
+DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 
 
 def check_site(url):
@@ -85,6 +86,72 @@ def save_history(results, results_file=None):
         json.dump(history, file, indent=4)
 
 
+def get_previous_status(results_file, website):
+    file_path = Path(results_file) if results_file else RESULTS_FILE
+
+    if not file_path.exists():
+        return None
+
+    try:
+        with open(file_path, "r", encoding="utf-8") as file:
+            history = json.load(file)
+
+        if not isinstance(history, list):
+            return None
+
+    except (json.JSONDecodeError, OSError):
+        return None
+
+    previous = None
+
+    for record in reversed(history):
+        if record.get("website") == website:
+            previous = record.get("status")
+            break
+
+    return previous
+
+
+def send_discord_alert(down_results, webhook_url):
+    if not webhook_url:
+        return
+
+    if not down_results:
+        return
+
+    lines = []
+
+    for result in down_results:
+        error_text = result["error"] or f"HTTP {result['status_code']}"
+        lines.append(
+            f"• {result['website']} — {result['status']} "
+            f"({error_text})"
+        )
+
+    description = "\n".join(lines)
+
+    payload = {
+        "embeds": [{
+            "title": "UptimeWatch Downtime Alert",
+            "description": description,
+            "color": 15158332,
+            "timestamp": datetime.now(UTC).isoformat(),
+            "footer": {
+                "text": "UptimeWatch",
+            },
+        }],
+    }
+
+    try:
+        requests.post(
+            webhook_url,
+            json=payload,
+            timeout=10,
+        )
+    except requests.exceptions.RequestException:
+        pass
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Check the uptime of multiple websites."
@@ -118,6 +185,16 @@ def main():
         result["status"] == "DOWN"
         for result in results
     )
+
+    newly_down = [
+        result
+        for result in results
+        if result["status"] == "DOWN"
+        and get_previous_status(RESULTS_FILE, result["website"]) != "DOWN"
+    ]
+
+    if newly_down:
+        send_discord_alert(newly_down, DISCORD_WEBHOOK_URL)
 
     if args.json:
         print(json.dumps(results, indent=4))

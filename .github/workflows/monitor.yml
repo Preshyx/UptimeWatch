@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   monitor:
@@ -28,6 +29,8 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run website checker
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           if python check.py; then
             echo "Website monitoring completed successfully."
@@ -42,7 +45,11 @@ jobs:
             fi
           fi
 
-      - name: Commit monitoring results
+      - name: Generate status page
+        run: |
+          python generate_status_page.py
+
+      - name: Commit monitoring results and status page
         if: always()
         run: |
           git config user.name "github-actions[bot]"
@@ -53,11 +60,11 @@ jobs:
             exit 0
           fi
 
-          git add results/history.json
+          git add results/history.json docs/index.html
 
           if git diff --cached --quiet; then
             echo "No new monitoring results to commit."
           else
-            git commit -m "Update website monitoring results"
+            git commit -m "Update website monitoring results and status page"
             git push
           fi
