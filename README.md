@@ -1,5 +1,7 @@
 # UptimeWatch: Website Uptime Monitor
 
+[![UptimeWatch Tests](https://github.com/Preshyx/UptimeWatch/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Preshyx/UptimeWatch/actions/workflows/test.yml)
+
 A Python-based website monitoring tool that checks whether websites are UP or DOWN and records their status codes, response times and check history.
 
 ## Features
@@ -13,12 +15,18 @@ A Python-based website monitoring tool that checks whether websites are UP or DO
 - Supports environment variable configuration.
 - Runs inside a Docker container.
 - Supports persistent storage using Docker volumes.
+- Automated tests using pytest.
+- GitHub Actions CI for testing on every push and pull request.
+- Scheduled website monitoring every 30 minutes.
+- Automatically commits monitoring results back to GitHub.
+- Supports manual monitoring through GitHub Actions.
 
 ## Requirements
 
 - Python 3
 - Docker
 - Git
+- pytest
 
 ## Installation
 
@@ -33,6 +41,7 @@ Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+pip install pytest
 ```
 
 ## Usage Without Docker
@@ -50,6 +59,40 @@ Display results in JSON:
 ```bash
 python check.py --json
 ```
+
+## Automated Testing
+
+Run the tests locally:
+
+```bash
+pytest -v
+```
+
+Tests cover:
+
+- Website UP responses.
+- Website DOWN responses.
+- Reading website lists while skipping blank lines.
+- Appending new monitoring results to history.
+
+## GitHub Actions
+
+UptimeWatch uses two GitHub Actions workflows.
+
+### Automated Tests
+
+The `test.yml` workflow automatically runs pytest on every push and pull request to the main branch.
+
+### Scheduled Monitoring
+
+The `monitor.yml` workflow:
+
+- Runs every 30 minutes.
+- Supports manual execution using workflow_dispatch.
+- Checks all websites listed in `sites.txt`.
+- Saves monitoring results to `results/history.json`.
+- Automatically commits updated results to the repository.
+- Saves results even when websites are DOWN.
 
 ## Docker Usage
 
