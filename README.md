@@ -163,3 +163,11 @@ Previous records are preserved when new checks are performed.
 ## Author
 
 Preshyx
+
+## Internship
+
+This project was built during the remote [DevOps internship](https://www.skill-me-intern.in/internships/devops?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe DevOps internship](https://img.shields.io/static/v1?label=SkillMe&message=DevOps%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=3569)
+
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3569
