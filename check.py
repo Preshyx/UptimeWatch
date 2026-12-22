@@ -13,7 +13,7 @@ SITES_FILE = Path(os.getenv("SITES_FILE", "sites.txt"))
 RESULTS_FILE = Path(os.getenv("RESULTS_FILE", "results/history.json"))
 
 
-def check_website(url):
+def check_site(url):
     start_time = time.perf_counter()
 
     try:
@@ -42,14 +42,27 @@ def check_website(url):
         }
 
 
-def save_history(results):
-    RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+def load_sites(sites_file=None):
+    file_path = Path(sites_file) if sites_file else SITES_FILE
+
+    with open(file_path, "r") as file:
+        return [
+            line.strip()
+            for line in file
+            if line.strip()
+        ]
+
+
+def save_history(results, results_file=None):
+    file_path = Path(results_file) if results_file else RESULTS_FILE
+
+    file_path.parent.mkdir(parents=True, exist_ok=True)
 
     history = []
 
-    if RESULTS_FILE.exists():
+    if file_path.exists():
         try:
-            with open(RESULTS_FILE, "r") as file:
+            with open(file_path, "r") as file:
                 history = json.load(file)
 
             if not isinstance(history, list):
@@ -67,7 +80,7 @@ def save_history(results):
         }
         history.append(entry)
 
-    with open(RESULTS_FILE, "w") as file:
+    with open(file_path, "w") as file:
         json.dump(history, file, indent=4)
 
 
@@ -85,12 +98,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        with open(SITES_FILE, "r") as file:
-            websites = [
-                line.strip()
-                for line in file
-                if line.strip()
-            ]
+        websites = load_sites()
 
     except FileNotFoundError:
         print(f"Error: {SITES_FILE} was not found.")
@@ -99,7 +107,7 @@ def main():
     results = []
 
     for url in websites:
-        results.append(check_website(url))
+        results.append(check_site(url))
 
     save_history(results)
 
