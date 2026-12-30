@@ -2398,5 +2398,53 @@
         "status_code": "ERROR",
         "response_time_ms": 4.97,
         "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "time": "2026-12-30T17:14:58.419662+00:00",
+        "website": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 121.57,
+        "error": null
+    },
+    {
+        "time": "2026-12-30T17:14:58.419662+00:00",
+        "website": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 319.34,
+        "error": null
+    },
+    {
+        "time": "2026-12-30T17:14:58.419662+00:00",
+        "website": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 55.92,
+        "error": null
+    },
+    {
+        "time": "2026-12-30T17:14:58.419662+00:00",
+        "website": "https://www.microsoft.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 351.96,
+        "error": null
+    },
+    {
+        "time": "2026-12-30T17:14:58.419662+00:00",
+        "website": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 57.81,
+        "error": null
+    },
+    {
+        "time": "2026-12-30T17:14:58.419662+00:00",
+        "website": "https://this-website-does-not-exist.invalid",
+        "status": "DOWN",
+        "status_code": "ERROR",
+        "response_time_ms": 12.55,
+        "error": "HTTPSConnectionPool(host='this-website-does-not-exist.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-website-does-not-exist.invalid', port=443): Failed to resolve 'this-website-does-not-exist.invalid' ([Errno -2] Name or service not known)\"))"
     }
 ]
